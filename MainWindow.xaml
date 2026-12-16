@@ -1,0 +1,109 @@
+<Window x:Class="TransportScheduleModule.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Учет и анализ расписания общественного транспорта (WPF + SQLite)"
+        Height="680" Width="1120" MinWidth="960" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="#F3F6FA">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="68"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#1E293B" Padding="20,0">
+            <TextBlock Text="Учет и анализ расписания общественного транспорта (WPF + SQLite)"
+                       Foreground="White" FontSize="16" FontWeight="SemiBold"
+                       VerticalAlignment="Center"/>
+        </Border>
+
+        <Border Grid.Row="1" Margin="16,14,16,8" Padding="14" Background="White"
+                BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.2*"/>
+                    <ColumnDefinition Width="1.6*"/>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="1.0*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock Text="Маршрут:" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="RouteFilterCombo" SelectionChanged="RouteFilterCombo_SelectionChanged"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock Text="Остановка:" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="StopFilterCombo" SelectionChanged="Filter_Changed"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="0,0,12,0">
+                    <TextBlock Text="День недели:" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="DayFilterCombo" SelectionChanged="Filter_Changed">
+                        <ComboBoxItem Content="Все дни" IsSelected="True"/>
+                        <ComboBoxItem Content="Будни"/>
+                        <ComboBoxItem Content="Выходные"/>
+                        <ComboBoxItem Content="Ежедневно"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Margin="0,0,12,0">
+                    <TextBlock Text="Время от (ЧЧ:ММ):" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TimeFromTextBox" Text="00:00" TextChanged="TimeFromTextBox_TextChanged"/>
+                </StackPanel>
+
+                <Button Grid.Column="4" Content="Сбросить" VerticalAlignment="Bottom" Height="32" Width="120"
+                        Background="#E2E8F0" Foreground="#1E293B" BorderBrush="#CBD5E1"
+                        Click="ResetFiltersButton_Click"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Margin="16,4,16,8" Background="White"
+                BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8">
+            <DataGrid x:Name="TripsDataGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                      SelectionMode="Single" CanUserAddRows="False"
+                      RowHeight="36" ColumnHeaderHeight="38"
+                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E2E8F0"
+                      BorderThickness="0" Background="White" FontSize="13">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Время" Binding="{Binding DepartureTime}" Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Padding" Value="10,0"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Маршрут" Binding="{Binding RouteDisplay}" Width="2.4*"/>
+                    <DataGridTextColumn Header="Остановка" Binding="{Binding StopName}" Width="1.5*"/>
+                    <DataGridTextColumn Header="День недели" Binding="{Binding DayOfWeek}" Width="1.1*"/>
+                    <DataGridTextColumn Header="Примечание" Binding="{Binding Note}" Width="1.6*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border Grid.Row="3" Margin="16,0,16,14" Padding="12,8" Background="White"
+                BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Content="+ Добавить рейс" Width="155" Margin="0,0,10,0"
+                            Background="#2563EB" Foreground="White" BorderBrush="#1D4ED8"
+                            Click="AddTripButton_Click"/>
+                    <Button Content="Редактировать" Width="145" Margin="0,0,10,0"
+                            Background="#F8FAFC" Foreground="#1E293B" BorderBrush="#CBD5E1"
+                            Click="EditTripButton_Click"/>
+                    <Button Content="Удалить" Width="125"
+                            Background="#FEF2F2" Foreground="#DC2626" BorderBrush="#FCA5A5"
+                            Click="DeleteTripButton_Click"/>
+                </StackPanel>
+
+                <Button Content="Анализ расписания" Width="195" HorizontalAlignment="Right"
+                        Background="#059669" Foreground="White" BorderBrush="#047857"
+                        Click="AnalyzeButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
